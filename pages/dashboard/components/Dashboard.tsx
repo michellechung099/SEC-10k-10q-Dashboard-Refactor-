@@ -306,7 +306,7 @@ export default function Dashboard() {
           </form>
         </div>
       </div>
-      <div className="flex flex-wrap md:flex-nowrap md:flex-row w-full mt-3">
+      <div className="flex flex-wrap md:flex-nowrap md:flex-row w-full mt-3 items-stretch">
         <div
           className={`p-3 ${
             view === View.LIST
@@ -321,7 +321,7 @@ export default function Dashboard() {
           {view === View.LIST && (
             <h1 className="m-1 text-black font-semibold mb-4">Financials</h1>
           )}
-          {(view === View.PDF || view === View.TRANSCRIPT) && (
+          {false && (view === View.PDF || view === View.TRANSCRIPT) && (
             <>
               <div className="flex flex-row mb-2 gap-x-1.5">
                 <div className="font-semibold">
@@ -344,7 +344,7 @@ export default function Dashboard() {
               base: `${MAX_HEIGHT} overflow-hidden`,
               table: "min-h-[470px] text-black",
             }}
-            className="shadow-md rounded-xl"
+            className="shadow-md rounded-xl mt-8"
             bottomContent={
               hasNextPage ? (
                 <div className="flex w-full justify-center">
@@ -358,6 +358,29 @@ export default function Dashboard() {
               <TableColumn key="name">Name</TableColumn>
               <TableColumn key="filingDate">Date</TableColumn>
             </TableHeader>
+            <TableBody
+              emptyContent={isLoadingFilings ? "" : "No rows to display."}
+              isLoading={isLoadingFilings}
+              loadingContent={<Spinner label="Loading..." />}
+            >
+              {recentFilings.map((form: FilteredForm) => (
+                <TableRow
+                  key={form.filingDate}
+                  onClick={() => showForm(form)}
+                  className="clickable-row cursor-pointer hover:bg-gray-200"
+                >
+                  <TableCell>{form.form}</TableCell>
+                  <TableCell>
+                    {form.form === "10-Q"
+                      ? "Quarterly Report"
+                      : form.form === "10-K"
+                        ? "Annual Report"
+                        : ""}
+                  </TableCell>
+                  <TableCell>{formatDate(form.filingDate)}</TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
           </Table>
         </div>
         {/* )} */}
@@ -398,7 +421,7 @@ export default function Dashboard() {
               base: `${MAX_HEIGHT} overflow-hidden`,
               table: "min-h-[470px] text-black",
             }}
-            className="shadow-md rounded-xl"
+            className="shadow-md rounded-xl mt-8"
           >
             <TableHeader>
               <TableColumn>Form</TableColumn>
